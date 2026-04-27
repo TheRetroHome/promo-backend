@@ -13,16 +13,13 @@ class PromotionFactory extends Factory
 
     public function definition(): array
     {
-        $start = fake()->dateTimeBetween('-10 days', '+1 day');
-        $end = fake()->dateTimeBetween($start, '+90 days');
-
         return [
             'name' => 'Акция '.fake()->unique()->words(2, true),
             'type' => PromotionType::Price,
             'adjustment_type' => fake()->randomElement([AdjustmentType::Absolute, AdjustmentType::Percent]),
             'adjustment_value' => fake()->numberBetween(1, 15),
-            'starts_at' => $start,
-            'ends_at' => $end,
+            'starts_at' => now()->subDays(10),
+            'ends_at' => now()->addDays(30),
             'is_active' => true,
         ];
     }
